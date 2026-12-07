@@ -104,6 +104,16 @@ td select{margin:0;padding:4px 6px;width:auto}
 .cmd{display:flex;gap:8px}
 .cmd input{margin:0;flex:1}
 .ans{white-space:pre-line;background:var(--green-soft);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.9rem}
+.sum{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:16px}
+.sum .card{border-color:var(--ink)}
+.sum b.big{display:block;font:700 1.2rem/1.4 var(--serif)}
+.ava{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none;border:1px solid var(--rule)}
+.ava svg{display:block;width:100%;height:100%}
+.faq details{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:8px 0 2px}
+.anchors{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:.88rem}
+td input.mini{width:96px;margin:0;padding:4px 6px}
 .foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--muted);text-align:center}
 @media(max-width:820px){
   .hero{grid-template-columns:1fr}
@@ -135,6 +145,8 @@ var KEY='qinghe-demo-v1';
 var WD=['日','一','二','三','四','五','六'];
 var LEAD_ST=['新詢問','已聯絡','已試聽','已報名','未成交'];
 var ST_CHIP={'新詢問':'c-red','已聯絡':'c-gold','已試聽':'c-blue','已報名':'c-green','未成交':'c-gray'};
+var TBIO=[['林老師','兒童創意繪畫、陶藝手作','兒童美術教學 10 年，擅長用遊戲帶孩子觀察與創作。'],['陳老師','素描基礎、作品集升學班','美術系畢業，長期指導升學作品集，重視基本功。'],['周老師','水彩入門','插畫工作者，帶成人班從零開始完成自己的作品。']];
+var FAQ=[['可以先試聽嗎？費用怎麼算？','可以。每門課可預約一次試聽，試聽費 300 元，報名後可折抵學費。'],['臨時不能來，可以請假嗎？','可以在家長／學員入口線上請假。每期可補課 2 次，請於當期內完成。'],['需要自己準備畫具嗎？','兒童班的材料由學苑準備；成人班與升學班會在第一堂課提供建議清單。'],['成人完全沒有基礎可以上嗎？','可以。水彩入門班就是為零基礎的成人設計的。'],['中途不上了可以退費嗎？','可以依未上堂數辦理，請直接與學苑聯絡，由專人為您處理。']];
 var ROOMS=['A 教室','B 教室','陶藝室'];
 var TEACHERS=['林老師','陳老師','周老師'];
 
@@ -163,6 +175,35 @@ function art(seed){
               : '<rect x="'+(x-r)+'" y="'+(y-r/2)+'" width="'+(r*2)+'" height="'+r+'" fill="'+c+'" opacity=".72" transform="rotate('+(h%60-30)+' '+x+' '+y+')"/>';
   }
   return out+'</svg>';
+}
+
+/* 手繪風示意作品（程式繪製的插畫，不是真實學員作品） */
+var ROUGH='<filter id="rf" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter><filter id="wf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/><feGaussianBlur stdDeviation=".5"/></filter><pattern id="hat" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="3" stroke="#4a4a4a" stroke-width=".7"/></pattern><radialGradient id="sph" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f4f2ee"/><stop offset=".55" stop-color="#9a9894"/><stop offset="1" stop-color="#3f3e3c"/></radialGradient><linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#55534f"/><stop offset=".45" stop-color="#e9e6e0"/><stop offset="1" stop-color="#77756f"/></linearGradient>';
+var ARTS={
+ fruit:'<rect width="100" height="100" fill="#fbf5e6"/><g filter="url(#rf)"><rect x="0" y="66" width="100" height="34" fill="#e7c98f"/><path d="M0 66h100" stroke="#b98a45" stroke-width="1.5"/><ellipse cx="50" cy="74" rx="34" ry="7" fill="#cfe3ea" stroke="#5b8fa6" stroke-width="1.4"/><circle cx="36" cy="58" r="14" fill="#d8442f" stroke="#8f2318" stroke-width="1.6"/><path d="M36 44q2-7 7-8" stroke="#5b3a1a" stroke-width="1.8" fill="none"/><path d="M40 39q7-4 10 2-6 3-10-2z" fill="#4f9a48"/><circle cx="60" cy="60" r="12" fill="#f39a2b" stroke="#b9661a" stroke-width="1.6"/><path d="M46 70q22 10 40-14-3 22-24 24-11 1-16-10z" fill="#f6d743" stroke="#b79a1a" stroke-width="1.6"/><path d="M30 52q3-5 8-5M56 54q3-4 7-3" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/></g>',
+ house:'<rect width="100" height="100" fill="#cfe9f6"/><g filter="url(#rf)"><circle cx="80" cy="18" r="10" fill="#f8d23e"/><path d="M80 3v6M80 27v6M65 18h6M89 18h6M70 8l4 4M86 24l4 4M90 8l-4 4M74 24l-4 4" stroke="#f0b21d" stroke-width="2"/><path d="M0 70q30-9 55 0t45-2v32H0z" fill="#7fbf5a"/><rect x="28" y="44" width="36" height="30" fill="#f4e3b8" stroke="#8a5a2b" stroke-width="1.6"/><path d="M22 46l24-22 24 22z" fill="#d6563c" stroke="#8a2f1f" stroke-width="1.6"/><rect x="41" y="56" width="10" height="18" fill="#8a5a2b"/><rect x="31" y="50" width="8" height="8" fill="#8fd0ee" stroke="#4c7f9a"/><rect x="54" y="50" width="8" height="8" fill="#8fd0ee" stroke="#4c7f9a"/><rect x="82" y="56" width="4" height="16" fill="#8a5a2b"/><circle cx="84" cy="50" r="10" fill="#3f9a4a"/><circle cx="12" cy="66" r="3.5" fill="#f2c9a0"/><path d="M12 70v10M7 74h10M12 80l-4 7M12 80l4 7" stroke="#c2452d" stroke-width="2" fill="none"/><circle cx="20" cy="70" r="2.8" fill="#f2c9a0"/><path d="M20 73v8M16 76h8M20 81l-3 6M20 81l3 6" stroke="#345a7c" stroke-width="1.8" fill="none"/><path d="M8 20q6-6 12 0t12 0" stroke="#fff" stroke-width="3" fill="none" opacity=".9"/></g>',
+ sketch:'<rect width="100" height="100" fill="#ecebe6"/><g filter="url(#rf)"><path d="M0 68h100" stroke="#8a8985" stroke-width=".8"/><ellipse cx="34" cy="82" rx="24" ry="5" fill="#6d6c68" opacity=".45"/><ellipse cx="76" cy="84" rx="18" ry="4" fill="#6d6c68" opacity=".4"/><circle cx="30" cy="60" r="20" fill="url(#sph)" stroke="#3a3a38" stroke-width=".8"/><path d="M58 40l18-7 16 7v30l-16 9-18-9z" fill="#dcdad4" stroke="#3a3a38" stroke-width=".9"/><path d="M76 49v30l16-9V40z" fill="url(#hat)" opacity=".8"/><path d="M58 40l18 9 16-9M76 49v30" stroke="#3a3a38" stroke-width=".9" fill="none"/><rect x="44" y="18" width="16" height="30" fill="url(#cyl)" stroke="#3a3a38" stroke-width=".8"/><ellipse cx="52" cy="18" rx="8" ry="3" fill="#e9e6e0" stroke="#3a3a38" stroke-width=".8"/><path d="M6 8l10 0M6 11l6 0" stroke="#8a8985" stroke-width=".6"/></g>',
+ water:'<rect width="100" height="100" fill="#faf7f0"/><g filter="url(#wf)"><rect x="4" y="4" width="92" height="40" fill="#bcdcf0" opacity=".85"/><ellipse cx="70" cy="22" rx="16" ry="6" fill="#fff" opacity=".8"/><path d="M4 50q20-26 40-6 14-20 30-4 12-10 22 2v20H4z" fill="#7da6c9" opacity=".7"/><path d="M4 58q26-18 50-2t42-6v22H4z" fill="#6fae7a" opacity=".8"/><path d="M4 70q30-10 60 0t32-3v29H4z" fill="#4f8f5e" opacity=".85"/><ellipse cx="46" cy="78" rx="26" ry="7" fill="#9fd0e6" opacity=".9"/><path d="M16 62v-12M16 50q-6 4-5 9M16 50q6 4 5 9" stroke="#2f5545" stroke-width="2.2" fill="none"/><path d="M84 66v-10M84 56q-5 3-4 8M84 56q5 3 4 8" stroke="#2f5545" stroke-width="2" fill="none"/></g>',
+ pot:'<rect width="100" height="100" fill="#efe6d8"/><g filter="url(#rf)"><rect x="0" y="72" width="100" height="8" fill="#a97c50"/><rect x="0" y="80" width="100" height="20" fill="#d9c9b0"/><path d="M14 44h26l-3 26q-10 4-20 0z" fill="#6f9fb5" stroke="#3f6577" stroke-width="1.4"/><path d="M40 50q10 0 8 9-2 7-10 6" fill="none" stroke="#3f6577" stroke-width="3"/><ellipse cx="27" cy="44" rx="13" ry="3.5" fill="#dfeef3" stroke="#3f6577" stroke-width="1.2"/><path d="M52 56h34q-2 16-17 16T52 56z" fill="#e8dcc6" stroke="#8a7350" stroke-width="1.4"/><ellipse cx="69" cy="56" rx="17" ry="4" fill="#c97b4a" stroke="#8a7350" stroke-width="1.2"/><g fill="#3f6577" opacity=".7"><circle cx="20" cy="54" r=".9"/><circle cx="30" cy="60" r=".8"/><circle cx="24" cy="64" r=".7"/><circle cx="34" cy="50" r=".8"/></g><g fill="#8a7350" opacity=".7"><circle cx="60" cy="64" r=".8"/><circle cx="72" cy="67" r=".9"/><circle cx="80" cy="62" r=".7"/></g><path d="M62 26q4-10 8 0-1 8-8 0z" fill="#e2a23b" stroke="#8a5a2b" stroke-width="1"/><ellipse cx="66" cy="34" rx="7" ry="5" fill="#e2a23b" stroke="#8a5a2b" stroke-width="1"/><circle cx="64" cy="33" r=".9"/><circle cx="68" cy="33" r=".9"/></g>'
+};
+function artKind(w){
+  var st=by(db.students,w.studentId),t=w.title||'',k;
+  if(/陶|杯|碗/.test(t))k='pot';else if(/家|房|屋/.test(t))k='house';else if(/水彩|色彩|風景/.test(t))k='water';else if(/靜物|素描/.test(t))k=(st&&st.age>=10)?'sketch':'fruit';else k=['fruit','house','sketch','water','pot'][hash(w.id)%5];
+  return k;
+}
+function artFor(w){
+  var t=w.title||'',k=artKind(w);
+  return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(t)+'（示意插畫）"><defs>'+ROUGH+'</defs>'+ARTS[k]+'</svg>';
+}
+/* 老師插畫頭像（虛構人物） */
+function avatar(i){
+  var bg=['#e1ece5','#e0e9f1','#f5ebcf'][i%3],top=['#2f5545','#34495e','#b8693a'][i%3];
+  var hair=[
+   '<path d="M22 46q-4-30 28-30t28 30q-6-16-28-17T22 46z" fill="#2b211c"/><path d="M22 44q-5 22 2 34l8-4V46zM78 44q5 22-2 34l-8-4V46z" fill="#2b211c"/>',
+   '<path d="M24 42q-2-26 26-26t26 26q-8-12-26-12T24 42z" fill="#1f1b18"/>',
+   '<path d="M22 48q-4-32 28-32t28 32q-4-8-10-12-10 6-36 4-6 2-10 8z" fill="#4a2f22"/>'][i%3];
+  var extra=i%3===1?'<g fill="none" stroke="#1f1b18" stroke-width="1.6"><circle cx="41" cy="48" r="6.5"/><circle cx="59" cy="48" r="6.5"/><path d="M47.5 48h5"/></g>':'';
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="老師頭像（示意插畫）"><rect width="100" height="100" fill="'+bg+'"/><path d="M14 100q2-26 36-26t36 26z" fill="'+top+'"/><rect x="43" y="64" width="14" height="14" rx="5" fill="#eec3a0"/><ellipse cx="50" cy="47" rx="19" ry="22" fill="#f3cfae"/>'+hair+'<circle cx="41" cy="48" r="1.9" fill="#2b211c"/><circle cx="59" cy="48" r="1.9" fill="#2b211c"/><path d="M43 58q7 6 14 0" fill="none" stroke="#a5523e" stroke-width="1.8" stroke-linecap="round"/><circle cx="36" cy="55" r="3.2" fill="#f0a58f" opacity=".5"/><circle cx="64" cy="55" r="3.2" fill="#f0a58f" opacity=".5"/>'+extra+'</svg>';
 }
 
 /* ---------- 展示資料 ---------- */
@@ -221,6 +262,8 @@ function seed(){
    ['劉思妤',8,'劉怡君','0900-000-015','c1','試聽','已試聽',8,''],
    ['何承恩',10,'何家豪','0900-000-016','c2','報名','未成交',14,'時間無法配合']
   ].forEach(function(r,i){db.leads.push({id:'l'+i,child:r[0],age:r[1],parent:r[2],phone:r[3],courseId:r[4],type:r[5],status:r[6],created:addDays(TODAY,-r[7]),note:r[8],studentId:''});});
+  db.leads.push({id:'l8',child:'李昀希',age:8,parent:'李建宏',phone:'0900-000-002',courseId:'c1',type:'報名',status:'已報名',created:addDays(TODAY,-20),note:'朋友介紹',studentId:'s3'});
+  db.leads.push({id:'l9',child:'蔡子晴',age:10,parent:'蔡宗翰',phone:'0900-000-006',courseId:'c2',type:'試聽',status:'已報名',created:addDays(TODAY,-16),note:'試聽後報名',studentId:'s9'});
   db.notices.push({id:'n1',date:addDays(TODAY,-2),title:'期末成果展報名開始',body:'每位學員可展出 1–2 件作品，請於月底前向老師登記。',parentId:''});
   db.notices.push({id:'n2',date:addDays(TODAY,-9),title:'教室清潔日停課通知',body:'下個月第一個週一全館清潔，當日無課程。',parentId:''});
   db.chats=[
@@ -234,7 +277,7 @@ function seed(){
     {id:'t2',courseId:'c2',date:addDays(TODAY,-2),teacher:'陳老師',text:'今天練習圓柱體的明暗五大調，大家的線條穩定很多。回家可以每天畫 10 分鐘直線練習。'}];
   db.reqs=[{id:'r1',teacher:'周老師',type:'請假找代課',when:'下週四 19:00「水彩入門」',reason:'當天有進修課程',status:'待核准',date:addDays(TODAY,-1)}];
   db.students.forEach(function(st){
-    ['靜物練習','我的家','色彩實驗'].slice(0,2+hash(st.id)%2).forEach(function(t,i){
+    ['靜物練習','我的家','色彩實驗'].slice(0,2+hash(st.id)%2).concat(st.courseIds.indexOf('c4')>=0?['陶藝小杯']:[]).forEach(function(t,i){
       db.works.push({id:'w'+st.id+i,studentId:st.id,title:t,date:addDays(TODAY,-(10+i*21))});
     });
   });
@@ -286,27 +329,31 @@ function vSite(){
       +'<button class="btn sm" data-act="pick" data-v="'+c.id+'">我要報名</button></div></article>';
   }).join('');
   var opts=db.courses.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'（'+esc(c.age)+'）</option>';}).join('');
-  return '<section class="hero"><div><h1>把畫畫，變成孩子<br><em>一輩子的語言</em></h1>'
-    +'<p>小班教學、每堂課後都看得到作品與學習紀錄。線上報名只要一分鐘，我們會在一個工作天內與您聯絡。</p>'
-    +'<div class="row"><a class="btn red" href="#signup" style="text-decoration:none">線上報名／預約試聽</a><a class="btn ghost" href="#courses" style="text-decoration:none">看課程</a></div></div>'
+  return '<section class="hero"><div><h1>把畫畫，變成<br><em>一輩子的語言</em></h1>'
+    +'<p>從 6 歲到成人都有適合的班。小班教學，每堂課後都看得到作品與學習紀錄。線上報名只要一分鐘，我們會在一個工作天內與您聯絡。</p>'
+    +'<div class="row"><a class="btn red" href="#signup" style="text-decoration:none">線上報名／預約試聽</a><a class="btn ghost" href="#courses" style="text-decoration:none">看課程</a></div><nav class="anchors" aria-label="頁面導覽"><a href="#teachers">師資</a><a href="#gallery">學員作品</a><a href="#faq">常見問題</a><a href="#visit">地點與聯絡</a></nav></div>'
     +'<div class="canvas">'+art('hero-qinghe')+'</div></section>'
     +'<section class="sec" id="courses"><h2>本期課程</h2><div class="grid g3">'+cards+'</div></section>'
+    +'<section class="sec" id="teachers"><h2>師資</h2><div class="grid g3">'+TBIO.map(function(t){return '<div class="card"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="ava">'+avatar(TBIO.indexOf(t))+'</div><div><h3>'+t[0]+'</h3><div class="muted">'+t[1]+'</div></div></div><p style="margin:10px 0 0">'+t[2]+'</p></div>';}).join('')+'</div></section>'
+    +'<section class="sec" id="gallery"><h2>學員作品</h2><div class="works">'+(function(){var seen={},out=[];db.works.forEach(function(w){var k=artKind(w);if(!seen[k]){seen[k]=1;out.push(w);}});return out;})().map(function(w){var st=by(db.students,w.studentId);return '<figure style="margin:0"><div class="art">'+artFor(w)+'</div><figcaption class="muted">'+esc(w.title)+'・'+esc(st?st.name.charAt(0)+'同學':'')+'</figcaption></figure>';}).join('')+'</div><p class="muted">展示版以示意插畫代替；正式版會放學員的真實作品（經家長同意）。</p></section>'
     +'<section class="sec" id="signup"><h2>線上報名／預約試聽</h2><div class="grid g2"><form class="card" id="f-lead">'
-    +'<div class="row"><label>孩子／學員姓名<input name="child" required maxlength="20" autocomplete="off"></label><label>年齡<input name="age" type="number" min="3" max="99" required></label></div>'
-    +'<div class="row"><label>家長／聯絡人<input name="parent" required maxlength="20" autocomplete="off"></label><label>聯絡電話<input name="phone" required maxlength="20" inputmode="tel" placeholder="展示版請填假號碼" autocomplete="off"></label></div>'
+    +'<div class="row"><label>學員姓名<input name="child" required maxlength="20" autocomplete="off"></label><label>年齡<input name="age" type="number" min="3" max="99" required></label></div>'
+    +'<div class="row"><label>聯絡人（成人學員填本人）<input name="parent" required maxlength="20" autocomplete="off"></label><label>聯絡電話<input name="phone" required maxlength="20" inputmode="tel" placeholder="展示版請填假號碼" autocomplete="off"></label></div>'
     +'<div class="row"><label>想上的課程<select name="courseId" id="pick-course">'+opts+'</select></label><label>我想要<select name="type"><option>試聽</option><option>報名</option></select></label></div>'
     +'<label>想說的話（選填）<textarea name="note" rows="2" maxlength="200"></textarea></label>'
     +'<button class="btn red" type="submit">送出</button>'
     +(ui.formMsg?'<div class="msg ok" role="status">'+esc(ui.formMsg)+' <button type="button" class="btn sm" data-act="seeLead">到校長工作台看這一筆 →</button></div>':'')
     +'</form><div class="card"><h3>報名之後會發生什麼？</h3><ol><li>資料立刻進到學苑的招生名單</li><li>行政人員與您聯絡、安排試聽</li><li>確認報名後，自動產生繳費單</li><li>家長入口可查課表、出缺席、繳費與作品</li></ol>'
-    +'<p class="muted">這是展示版：資料只存在這台電腦的瀏覽器，不會傳送到任何地方。</p></div></div></section>';
+    +'<p class="muted">這是展示版：資料只存在這台電腦的瀏覽器，不會傳送到任何地方。</p></div></div></section>'
+    +'<section class="sec faq" id="faq"><h2>常見問題</h2>'+FAQ.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';}).join('')+'<p class="muted">以上為示意內容，實際規定以學苑公告為準。</p></section>'
+    +'<section class="sec" id="visit"><h2>地點與聯絡</h2><div class="grid g2"><div class="card"><h3>上課地點</h3><p>（示意）台北市○○區○○路 00 號 2 樓<br>捷運○○站 2 號出口步行 5 分鐘</p><h3>開放時間</h3><p>週三至週日 10:00–21:00（週一、二公休）</p></div><div class="card"><h3>聯絡我們</h3><p>電話：02-0000-0000<br>LINE 官方帳號：@example<br>Email：hello@example.com</p><a class="btn red" href="#signup" style="text-decoration:none">線上報名／預約試聽</a></div></div></section>';
 }
 
 /* ---------- 行政後台 ---------- */
-var TABS=[['home','助理'],['dash','總覽'],['ai','AI 客服'],['leads','招生名單'],['sched','排課'],['att','點名'],['fees','收費'],['studs','學員'],['perm','權限']];
+var TABS=[['home','助理'],['dash','總覽'],['ai','AI 客服'],['leads','招生名單'],['sched','排課'],['att','點名'],['fees','收費'],['studs','學員'],['courses','課程'],['perm','權限']];
 function vAdmin(){
   var t='<nav class="tabs" aria-label="後台功能">'+TABS.map(function(x){return '<button data-act="tab" data-v="'+x[0]+'" class="'+(ui.tab===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</nav>';
-  return t+({home:aHome,dash:aDash,ai:aAI,leads:aLeads,sched:aSched,att:aAtt,fees:aFees,studs:aStuds,perm:aPerm}[ui.tab]||aHome)();
+  return t+({home:aHome,dash:aDash,ai:aAI,leads:aLeads,sched:aSched,att:aAtt,fees:aFees,studs:aStuds,courses:aCourses,perm:aPerm}[ui.tab]||aHome)();
 }
 /* ---------- 助理工作台（展示版：擬稿用固定範本產生，沒有連線 AI） ---------- */
 function logIt(t){db.log.unshift({date:TODAY,t:t,auto:false});}
@@ -379,6 +426,17 @@ function aHome(){
     +'<p class="muted">展示版：擬稿由固定範本產生，「自動完成」的項目是示範資料，沒有連線 AI，也不會真的傳訊息給任何人。</p>';
 }
 function aDash(){
+  var ym=TODAY.slice(0,7),paidM=db.invoices.filter(function(i){return i.status==='已繳'&&i.paidAt.slice(0,7)===ym;});
+  var won=db.leads.filter(function(l){return l.status==='已報名';}).length;
+  var hrs={};db.sessions.forEach(function(x){if(x.date.slice(0,7)!==ym)return;var h=(parseInt(x.end,10)*60+parseInt(x.end.slice(3),10)-parseInt(x.start,10)*60-parseInt(x.start.slice(3),10))/60;hrs[x.teacher]=(hrs[x.teacher]||0)+h;});
+  var seats=0,caps=0;db.courses.forEach(function(c){seats+=rosterOf(c.id).length;caps+=c.cap;});
+  var biz='<div class="sec"><h2>經營數字</h2><div class="grid g4">'
+    +'<div class="card kpi"><span class="muted">本月已收（'+(+ym.slice(5))+' 月）</span><b>'+money(sum(paidM))+'</b>'+paidM.length+' 筆</div>'
+    +'<div class="card kpi"><span class="muted">整體滿班率</span><b>'+(caps?Math.round(seats/caps*100):0)+'%</b>'+seats+'／'+caps+' 個名額</div>'
+    +'<div class="card kpi"><span class="muted">招生成交比例</span><b>'+(db.leads.length?Math.round(won/db.leads.length*100):0)+'%</b>'+won+'／'+db.leads.length+' 筆詢問</div>'
+    +'<div class="card kpi"><span class="muted">本月排課時數</span><b>'+Object.keys(hrs).reduce(function(a,k){return a+hrs[k];},0)+'</b>小時</div></div>'
+    +'<div class="grid g2" style="margin-top:14px"><div class="card"><h3>各班滿班率</h3>'+db.courses.map(function(c){var n=rosterOf(c.id).length;return '<div class="bar" style="grid-template-columns:110px 1fr 46px"><span>'+esc(c.name)+'</span><i style="width:'+Math.min(n/c.cap*100,100)+'%'+(n>=c.cap?';background:var(--red)':'')+'"></i><span>'+n+'／'+c.cap+'</span></div>';}).join('')+'</div>'
+    +'<div class="card"><h3>老師本月排課時數</h3>'+(Object.keys(hrs).length?Object.keys(hrs).map(function(k){return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--rule);padding:6px 0"><span>'+esc(k)+'</span><b>'+hrs[k]+' 小時</b></div>';}).join(''):'<p class="muted">本月尚未排課。</p>')+'<p class="muted">依課表計算，可作為核對鐘點費的參考。</p></div></div></div>';
   var mon=monday(0),sun=addDays(mon,6);
   var wk=db.sessions.filter(function(s){return s.date>=mon&&s.date<=sun;});
   var unpaid=db.invoices.filter(function(i){return i.status==='未繳';});
@@ -395,6 +453,7 @@ function aDash(){
     +'<div class="card kpi"><span class="muted">尚未收到的學費</span><b>'+money(sum(unpaid))+'</b>其中逾期 '+od.length+' 筆</div></div>'
     +'<div class="grid g2 sec"><div class="card"><h3>今日課程 '+nice(TODAY)+'</h3>'+tl+'</div>'
     +'<div class="card"><h3>招生進度</h3>'+funnel+'</div></div>'
+    +biz
     +'<div class="card sec"><h3>今天要處理</h3><ul>'
     +(newL.length?'<li>'+newL.length+' 筆新詢問還沒聯絡 <button class="btn sm ghost" data-act="tab" data-v="leads">去處理</button></li>':'')
     +(od.length?'<li>'+od.length+' 筆學費已逾期 <button class="btn sm ghost" data-act="tab" data-v="fees">去催繳</button></li>':'')
@@ -455,7 +514,7 @@ function aFees(){
     +'<div class="card kpi"><span class="muted">已收</span><b>'+money(sum(all)-sum(un))+'</b></div>'
     +'<div class="card kpi"><span class="muted">未收</span><b id="k-unpaid">'+money(sum(un))+'</b>'+un.length+' 筆</div>'
     +'<div class="card kpi"><span class="muted">逾期</span><b>'+money(sum(un.filter(overdue)))+'</b>'+un.filter(overdue).length+' 筆</div></div>'
-    +'<div class="row sec" style="margin-bottom:12px">'+f+'</div><div class="card scroll"><table><tr><th>學員</th><th>項目</th><th>金額</th><th>期限</th><th>狀態</th><th></th></tr>'+(rows||'<tr><td colspan="6" class="muted">沒有符合的繳費單。</td></tr>')+'</table></div>'
+    +'<div class="row sec" style="margin-bottom:12px">'+f+' <button class="btn sm ghost" data-act="csv" data-v="fees">匯出繳費紀錄</button></div><div class="card scroll"><table><tr><th>學員</th><th>項目</th><th>金額</th><th>期限</th><th>狀態</th><th></th></tr>'+(rows||'<tr><td colspan="6" class="muted">沒有符合的繳費單。</td></tr>')+'</table></div>'
     +'<form class="card sec" id="f-inv"><h3>新增繳費單</h3><div class="row"><label>學員<select name="studentId">'+so+'</select></label><label>項目<input name="item" required maxlength="30" placeholder="例：畫材費"></label><label>金額<input name="amount" type="number" min="1" required></label><label>繳費期限<input name="due" type="date" value="'+addDays(TODAY,7)+'" required></label></div><button class="btn" type="submit">建立</button></form>'
     +'<p class="muted">展示版不會真的收款。正式版可接金流，家長付款後自動改為「已繳」。</p>';
 }
@@ -464,7 +523,7 @@ function aStuds(){
     var tot=0,here=0;db.sessions.forEach(function(x){var v=x.att[s.id];if(v){tot++;if(v==='出席')here++;}});
     var due=sum(db.invoices.filter(function(i){return i.studentId===s.id&&i.status==='未繳';}));
     return '<tr><td><b>'+esc(s.name)+'</b>（'+esc(s.age)+' 歲）</td><td>'+esc(p.name)+'<br><span class="muted">'+esc(p.phone)+'</span></td><td class="wrapc">'+s.courseIds.map(function(c){return esc(by(db.courses,c).name);}).join('、')+'</td><td>'+(tot?Math.round(here/tot*100)+'%':'—')+'</td><td>'+(due?'<span class="chip c-gold">'+money(due)+'</span>':'<span class="chip c-green">無</span>')+'</td></tr>';}).join('');
-  return '<div class="card scroll"><table><tr><th>學員</th><th>家長／聯絡人</th><th>課程</th><th>出席率</th><th>未繳</th></tr>'+rows+'</table></div>';
+  return '<div class="row" style="margin-bottom:12px"><button class="btn sm ghost" data-act="csv" data-v="studs">匯出學員名單（Excel 可開）</button></div><div class="card scroll"><table><tr><th>學員</th><th>家長／聯絡人</th><th>課程</th><th>出席率</th><th>未繳</th></tr>'+rows+'</table></div>';
 }
 
 /* AI 客服（展示版用固定規則模擬，不連線任何 AI 服務） */
@@ -521,16 +580,24 @@ function vParent(){
       +'<b>最近出缺席</b><div class="row" style="margin:6px 0 12px">'+(past.map(function(s){var v=s.att[k.id];return '<span class="chip '+chip[v]+'">'+nice(s.date)+' '+v+'</span>';}).join('')||'<span class="muted">尚無紀錄</span>')+'</div>'
       +(function(){var ns=db.notes.filter(function(n){return k.courseIds.indexOf(n.courseId)>=0;}).sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,2);
         return ns.length?'<b>老師的話</b>'+ns.map(function(n){return '<p style="margin:4px 0 12px;font-size:.9rem"><span class="muted">'+nice(n.date)+'・'+esc(n.teacher)+'・'+esc(by(db.courses,n.courseId).name)+'</span><br>'+esc(n.text)+'</p>';}).join(''):'';})()
-      +'<b>作品集</b><div class="works" style="margin-top:6px">'+db.works.filter(function(w){return w.studentId===k.id;}).map(function(w){return '<figure style="margin:0"><div class="art">'+art(w.id)+'</div><figcaption class="muted">'+esc(w.title)+'・'+nice(w.date)+'</figcaption></figure>';}).join('')+'</div></div>';
+      +'<b>作品集</b><div class="works" style="margin-top:6px">'+db.works.filter(function(w){return w.studentId===k.id;}).map(function(w){return '<figure style="margin:0"><div class="art">'+artFor(w)+'</div><figcaption class="muted">'+esc(w.title)+'・'+nice(w.date)+'</figcaption></figure>';}).join('')+'</div></div>';
   }).join('');
-  return sel+'<h2 style="margin:6px 0 14px">'+esc(p.name)+' 您好</h2>'
+  var nx=null,nk=null;kids.forEach(function(k){db.sessions.forEach(function(s){if(k.courseIds.indexOf(s.courseId)>=0&&s.date>=TODAY&&s.att[k.id]!=='請假'&&(!nx||(s.date+s.start)<(nx.date+nx.start))){nx=s;nk=k;}});});
+  var unp=inv.filter(function(i){return i.status==='未繳';}),ovd=unp.filter(overdue);
+  var cids=[];kids.forEach(function(k){cids=cids.concat(k.courseIds);});
+  var ln=db.notes.filter(function(n){return cids.indexOf(n.courseId)>=0;}).sort(function(a,b){return a.date<b.date?1:-1;})[0];
+  var self=kids.length===1&&kids[0].name===p.name;
+  var summary='<div class="sum"><div class="card"><span class="muted">下一堂課</span><b class="big">'+(nx?nice(nx.date)+' '+nx.start:'近期沒有排課')+'</b>'+(nx?(self?'':esc(nk.name)+'・')+esc(by(db.courses,nx.courseId).name)+'・'+esc(nx.room):'')+'</div>'
+    +'<div class="card"><span class="muted">待繳費用</span><b class="big">'+(unp.length?money(sum(unp)):'都繳清了')+'</b>'+(unp.length?unp.length+' 筆'+(ovd.length?'，其中 '+ovd.length+' 筆已逾期':'')+' <a href="#pay">去繳費</a>':'謝謝您')+'</div>'
+    +'<div class="card"><span class="muted">老師最新的話</span><b class="big" style="font-size:1rem">'+(ln?esc(ln.text.slice(0,28))+(ln.text.length>28?'…':''):'目前沒有新的紀錄')+'</b>'+(ln?nice(ln.date)+'・'+esc(ln.teacher):'')+'</div></div>';
+  return sel+'<h2 style="margin:6px 0 14px">'+esc(p.name)+' 您好</h2>'+summary
     +'<div class="grid g2">'+kidHtml+'</div>'
     +'<div class="card sec"><h3>AI 客服 <span class="chip c-gold">示範</span></h3><div class="chat" id="chatbox">'
     +(db.chats.filter(function(c){return c.parentId===p.id;}).map(function(c){return '<div class="bub q">'+esc(c.q)+'</div><div class="bub '+(c.by==='ai'?'a':'h')+'">'+esc(c.a)+'</div>'+(c.reply?'<div class="bub a">學苑回覆：'+esc(c.reply)+'</div>':'');}).join('')||'<span class="muted">可以直接打字，或點下面的常見問題。</span>')+'</div>'
     +'<div class="row" style="margin-bottom:8px">'+['這週什麼時候上課？','我還有學費沒繳嗎？','我想幫孩子請假','可以退費嗎？'].map(function(q){return '<button class="btn sm ghost" data-act="ask" data-v="'+q+'">'+q+'</button>';}).join('')+'</div>'
     +'<form id="f-chat" class="row"><label style="flex:1 1 200px;margin:0"><span class="muted">輸入問題</span><input name="q" required maxlength="100" autocomplete="off"></label><button class="btn" type="submit">送出</button></form>'
     +'<p class="muted">展示版以固定規則模擬；正式版接上 AI 後，可理解各種問法。</p></div>'
-    +'<div class="card sec"><h3>繳費</h3><div class="scroll"><table><tr><th>學員</th><th>項目</th><th>金額</th><th>期限</th><th>狀態</th><th></th></tr>'+invRows+'</table></div><p class="muted">展示版的「模擬線上繳費」不會扣款，只示範付款後後台自動更新。</p></div>'
+    +'<div class="card sec" id="pay"><h3>繳費</h3><div class="scroll"><table><tr><th>學員</th><th>項目</th><th>金額</th><th>期限</th><th>狀態</th><th></th></tr>'+invRows+'</table></div><p class="muted">展示版的「模擬線上繳費」不會扣款，只示範付款後後台自動更新。</p></div>'
     +'<div class="card sec"><h3>通知</h3>'+nts.map(function(n){return '<p style="border-bottom:1px solid var(--rule);padding-bottom:8px"><b>'+esc(n.title)+'</b> <span class="muted">'+nice(n.date)+'</span><br>'+esc(n.body)+'</p>';}).join('')+'</div>'
     +'<p class="muted">正式版：家長與學員用同一個入口登入。家長只看得到自己孩子的資料；成人學員看到的是自己的資料。</p>';
 }
@@ -550,15 +617,40 @@ function vTeacher(){
   var notes=db.notes.filter(function(n){return n.teacher===T;}).sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,3).map(function(n){return '<p style="font-size:.88rem;border-bottom:1px solid var(--rule);padding-bottom:6px"><span class="muted">'+nice(n.date)+'・'+esc(by(db.courses,n.courseId).name)+'</span><br>'+esc(n.text)+'</p>';}).join('');
   var myStu=db.students.filter(function(st){return st.courseIds.some(function(id){var cc=by(db.courses,id);return cc&&cc.teacher===T;});});
   var reqs=db.reqs.filter(function(r){return r.teacher===T;}).map(function(r){return '<div style="font-size:.88rem;padding:5px 0;border-bottom:1px solid var(--rule)">'+esc(r.type)+'：'+esc(r.when)+' <span class="chip '+(r.status==='已核准'?'c-green':'c-gold')+'">'+r.status+'</span>'+(r.reply?'<br><span class="muted">校長回覆：'+esc(r.reply)+'</span>':'')+'</div>';}).join('');
-  return sel+'<h2 style="margin:6px 0 14px">'+esc(T)+' 的工作台</h2>'
+  var td=mine.filter(function(x){return x.date===TODAY;}),nxt=mine.filter(function(x){return x.date>TODAY;})[0];
+  function line(x){var lv=[],dn=0,r2=rosterOf(x.courseId);r2.forEach(function(st){if(x.att[st.id]==='請假')lv.push(st.name);if(x.att[st.id])dn++;});
+    return '<div class="row" style="justify-content:space-between;padding:6px 0"><span><b class="big">'+(x.date===TODAY?'':nice(x.date)+' ')+x.start+'–'+x.end+' '+esc(by(db.courses,x.courseId).name)+'</b>'+esc(x.room)+'・'+r2.length+' 人'+(lv.length?'・請假：'+lv.map(esc).join('、'):'・無人請假')+(x.date===TODAY?'・已點名 '+dn+'／'+r2.length:'')+'</span><button class="btn sm '+(x.date===TODAY?'red':'ghost')+'" data-act="tGo" data-v="'+x.id+'">'+(x.date===TODAY?'開始點名':'看名單')+'</button></div>';}
+  var todayCard='<div class="sum" style="grid-template-columns:1fr"><div class="card"><span class="muted">'+(td.length?'今天的課（'+nice(TODAY)+'）':'今天沒有課'+(nxt?'，下一堂是':''))+'</span>'+(td.length?td.map(line).join(''):(nxt?line(nxt):''))+'</div></div>';
+  return sel+'<h2 style="margin:6px 0 14px">'+esc(T)+' 的工作台</h2>'+todayCard
     +'<div class="grid g2"><div class="card"><h3>我接下來的課</h3>'+up+'</div>'
     +'<div class="card"><h3>我的權限</h3><p style="font-size:.9rem;margin:6px 0">可以：看自己的班、點名、寫課堂紀錄、上傳作品、申請調課。</p><p class="muted">看不到：學費與繳費狀況、別班的學員、家長電話、招生名單。要改課表需由校長核准。</p></div></div>'
-    +'<div class="card sec"><div class="row"><label style="max-width:420px;margin:0">選擇課堂<select data-chg="tsess">'+mine.map(function(x){return '<option value="'+x.id+'"'+(x.id===s.id?' selected':'')+'>'+nice(x.date)+' '+x.start+' '+esc(by(db.courses,x.courseId).name)+'</option>';}).join('')+'</select></label><button class="btn ghost" data-act="allHere">全部出席</button></div>'
+    +'<div class="card sec" id="roll"><div class="row"><label style="max-width:420px;margin:0">選擇課堂<select data-chg="tsess">'+mine.map(function(x){return '<option value="'+x.id+'"'+(x.id===s.id?' selected':'')+'>'+nice(x.date)+' '+x.start+' '+esc(by(db.courses,x.courseId).name)+'</option>';}).join('')+'</select></label><button class="btn ghost" data-act="allHere">全部出席</button></div>'
     +'<h3 style="margin-top:12px">點名：'+esc(c.name)+'・'+nice(s.date)+'</h3><div class="scroll"><table class="tight">'+rows+'</table></div></div>'
     +'<div class="grid g2 sec"><form class="card" id="f-note"><h3>課堂紀錄（發給這一班的家長）</h3><label>內容<textarea name="text" id="note-text" rows="4" required maxlength="300"></textarea></label>'
     +'<div class="row"><button type="button" class="btn ghost" data-act="draftNote">請助理先擬一版</button><button class="btn" type="submit">發布</button></div>'+(notes?'<div style="margin-top:12px"><b>我最近發布的</b>'+notes+'</div>':'')+'</form>'
-    +'<div><form class="card" id="f-work"><h3>上傳學員作品</h3><div class="row"><label>學員<select name="studentId">'+myStu.map(function(st){return '<option value="'+st.id+'">'+esc(st.name)+'</option>';}).join('')+'</select></label><label>作品名稱<input name="title" required maxlength="20"></label></div><button class="btn" type="submit">加入作品集</button><p class="muted">展示版不會真的上傳照片，會用一張示意圖代替。</p></form>'
+    +'<div><form class="card" id="f-work"><h3>上傳學員作品</h3><div class="row"><label>學員<select name="studentId">'+myStu.map(function(st){return '<option value="'+st.id+'">'+esc(st.name)+'</option>';}).join('')+'</select></label><label>作品名稱<input name="title" required maxlength="20"></label></div><button class="btn" type="submit">加入作品集</button><p class="muted">展示版不會真的上傳照片，會用一張示意插畫代替。</p></form>'
     +'<form class="card sec" id="f-treq" style="margin-top:14px"><h3>調課／請假申請</h3><div class="row"><label>類型<select name="type"><option>調課</option><option>請假找代課</option></select></label><label>哪一堂<input name="when" required maxlength="40" placeholder="例：12/16（三）16:00"></label></div><label>原因<input name="reason" required maxlength="60"></label><button class="btn" type="submit">送給校長核准</button>'+(reqs?'<div style="margin-top:10px">'+reqs+'</div>':'')+'</form></div></div>';
+}
+function aCourses(){
+  var rows=db.courses.map(function(c){var n=rosterOf(c.id).length;
+    return '<tr><td><b>'+esc(c.name)+'</b><br><span class="muted">'+esc(c.age)+'</span></td><td>每週'+WD[c.wd]+'<br>'+c.start+'–'+c.end+'</td><td>'+esc(c.teacher)+'<br><span class="muted">'+esc(c.room)+'</span></td>'
+      +'<td><input class="mini" type="number" min="0" step="100" value="'+c.fee+'" data-chg="cfee" data-id="'+c.id+'" aria-label="'+esc(c.name)+' 學費"></td>'
+      +'<td><input class="mini" type="number" min="1" max="99" value="'+c.cap+'" data-chg="ccap" data-id="'+c.id+'" aria-label="'+esc(c.name)+' 名額"></td><td>'+n+' 人</td></tr>';}).join('');
+  return '<div class="card scroll"><table><tr><th>課程</th><th>時間</th><th>老師／教室</th><th>學費（每期）</th><th>名額</th><th>目前人數</th></tr>'+rows+'</table></div>'
+    +'<p class="muted">學費和名額直接改數字就會儲存，招生網站會同步更新。改學費不會影響已經開出的繳費單。</p>'
+    +'<form class="card sec" id="f-course"><h3>新增課程</h3><div class="row"><label>課程名稱<input name="name" required maxlength="20"></label><label>適合年齡<input name="age" required maxlength="12" placeholder="例：6–9 歲"></label>'
+    +'<label>每週<select name="wd">'+[1,2,3,4,5,6,0].map(function(d){return '<option value="'+d+'">週'+WD[d]+'</option>';}).join('')+'</select></label><label>開始<input type="time" name="start" value="10:00" required></label><label>結束<input type="time" name="end" value="12:00" required></label></div>'
+    +'<div class="row"><label>老師<select name="teacher">'+TEACHERS.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></label><label>教室<select name="room">'+ROOMS.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></label><label>學費（每期）<input name="fee" type="number" min="0" step="100" required></label><label>名額<input name="cap" type="number" min="1" max="99" value="8" required></label></div>'
+    +'<label>一句話介紹<input name="intro" maxlength="40"></label><button class="btn" type="submit">新增課程</button>'+(ui.schedMsg?'<div class="msg '+(ui.schedMsg.charAt(0)==='✓'?'ok':'bad')+'" role="alert">'+esc(ui.schedMsg)+'</div>':'')+'</form>';
+}
+function exportCsv(kind){
+  var rows,name;
+  function cell(x){x=String(x==null?'':x);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';}
+  if(kind==='studs'){name='學員名單';rows=[['學員','年齡','家長／聯絡人','電話','課程']].concat(db.students.map(function(s){var p=by(db.parents,s.parentId);return [s.name,s.age,p.name,p.phone,s.courseIds.map(function(c){return by(db.courses,c).name;}).join('、')];}));}
+  else{name='繳費紀錄';rows=[['學員','項目','金額','期限','狀態','入帳日','方式']].concat(db.invoices.map(function(i){var st=by(db.students,i.studentId);return [st?st.name:'',i.item,i.amount,i.due,i.status,i.paidAt,i.method];}));}
+  var csv='﻿'+rows.map(function(r){return r.map(cell).join(',');}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name+'_'+TODAY+'.csv';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast('已匯出「'+name+'」，可用 Excel 開啟');
 }
 function aPerm(){
   var R=[['招生名單','全部','—','—','擬回覆，校長點頭後送出'],
@@ -603,6 +695,8 @@ document.addEventListener('click',function(e){
   if(a==='paid'||a==='pay'){i=by(db.invoices,v);i.status='已繳';i.paidAt=TODAY;i.method=a==='pay'?'線上繳費（模擬）':'現金';save();render(true);toast(a==='pay'?'模擬付款完成，後台已同步更新':'已標記為已繳');return;}
   if(a==='draftNote'){s=by(db.sessions,ui.sessId);var cc=by(db.courses,s.courseId),hh=0,ll=0;for(var kk in s.att){if(s.att[kk]==='出席')hh++;if(s.att[kk]==='請假')ll++;}
     document.getElementById('note-text').value='今天「'+cc.name+'」有 '+hh+' 位同學出席'+(ll?'、'+ll+' 位請假':'')+'。這堂課練習了構圖與配色，大家都完成了自己的作品。下次上課請記得帶圍裙。';toast('已擬好草稿，請依實際上課內容修改');return;}
+  if(a==='tGo'){ui.sessId=v;render(true);var rl=document.getElementById('roll');if(rl)rl.scrollIntoView();return;}
+  if(a==='csv'){exportCsv(v);return;}
   if(a==='tDo'){var ta=document.getElementById('d-'+b.dataset.k+'-'+v);doTask(b.dataset.k,v,ta?ta.value.trim():'');save();render(true);toast('已送出，並記到「助理已經幫您做的事」');return;}
   if(a==='tAll'){var n=0;tasks().filter(function(t){return t.bulk;}).forEach(function(t){var e=document.getElementById('d-'+t.kind+'-'+t.id);doTask(t.kind,t.id,e?e.value.trim():t.draft);n++;});save();render(true);toast(n+' 件已照擬稿送出');return;}
   if(a==='cmd'){ui.cmdQ=v;ui.cmdA=cmdAnswer(v);render(true);return;}
@@ -625,6 +719,8 @@ document.addEventListener('change',function(e){
   if(k==='leadSt'){by(db.leads,t.dataset.id).status=t.value;save();render(true);toast('狀態已更新');}
   if(k==='sess'){ui.sessId=t.value;render(true);}
   if(k==='parent'){ui.parentId=t.value;render();}
+  if(k==='cfee'||k==='ccap'){var cc=by(db.courses,t.dataset.id),nv=Math.round(Number(t.value));if(!(nv>=(k==='cfee'?0:1))){render(true);toast('請輸入正確的數字');return;}
+    if(k==='cfee')cc.fee=nv;else cc.cap=nv;save();toast('已儲存「'+cc.name+'」的'+(k==='cfee'?'學費':'名額'));}
   if(k==='teacher'){ui.teacher=t.value;ui.sessId='';render();}
   if(k==='tsess'){ui.sessId=t.value;render(true);}
 });
@@ -642,6 +738,11 @@ document.addEventListener('submit',function(e){
     db.sessions.push(n);save();ui.schedMsg='✓ 已排入 '+nice(o.date)+' '+o.start+'–'+o.end+'。';
     var diff=Math.floor((s2d(o.date)-s2d(monday(0)))/864e5);ui.week=Math.floor(diff/7);render(true);
   }
+  if(f.id==='f-course'){
+    if(o.end<=o.start){ui.schedMsg='結束時間要晚於開始時間。';render(true);return;}
+    var nc={id:uid('c'),name:o.name,age:o.age,wd:Number(o.wd),start:o.start,end:o.end,teacher:o.teacher,room:o.room,fee:Math.round(Number(o.fee)),cap:Math.round(Number(o.cap)),intro:o.intro||''};
+    var made=0,skip=0;[0,1].forEach(function(off){var d=addDays(monday(off),(nc.wd+6)%7);if(d<TODAY)return;var ns={id:uid('x'),courseId:nc.id,date:d,start:nc.start,end:nc.end,room:nc.room,teacher:nc.teacher,att:{}};if(clash(ns,''))skip++;else{db.sessions.push(ns);made++;}});
+    db.courses.push(nc);save();ui.schedMsg='✓ 已新增「'+nc.name+'」，招生網站已同步；排入 '+made+' 堂課'+(skip?'，另有 '+skip+' 堂因教室或老師撞期未排入，請到「排課」調整。':'。');render(true);}
   if(f.id==='f-note'){var ns=by(db.sessions,ui.sessId);db.notes.push({id:uid('t'),courseId:ns.courseId,date:ns.date,teacher:ui.teacher,text:o.text});save();render(true);toast('課堂紀錄已發布，這一班的家長看得到');}
   if(f.id==='f-work'){db.works.push({id:uid('w'),studentId:o.studentId,title:o.title,date:TODAY});save();render(true);toast('作品已加入學員的作品集');}
   if(f.id==='f-treq'){db.reqs.push({id:uid('r'),teacher:ui.teacher,type:o.type,when:o.when,reason:o.reason,status:'待核准',date:TODAY});save();render(true);toast('已送出申請，等校長核准');}
